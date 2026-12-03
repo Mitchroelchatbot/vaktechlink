@@ -697,6 +697,21 @@
   .fade-up{opacity:0;transform:translateY(28px);transition:opacity 0.6s,transform 0.6s}
   .fade-up.visible{opacity:1;transform:none}
 </style>
+<style>
+  /* COOKIEBANNER */
+  .cc-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:200;max-width:560px;margin:0 auto;background:#1F1F1F;color:#ddd;border-top:4px solid #F5C21B;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,0.35);padding:22px 24px;font-family:'Barlow',sans-serif;font-size:0.93rem;line-height:1.55;display:none}
+  .cc-banner.cc-show{display:block}
+  .cc-banner h3{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:0.3px}
+  .cc-banner p{margin:0 0 16px;color:#ccc}
+  .cc-banner a{color:#F5C21B;text-decoration:underline}
+  .cc-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .cc-actions button{flex:1 1 140px;font-family:'Barlow',sans-serif;font-size:0.95rem;font-weight:700;padding:12px 18px;border-radius:6px;cursor:pointer;transition:background 0.2s,color 0.2s}
+  .cc-accept{background:#F5C21B;color:#1F1F1F;border:2px solid #F5C21B}
+  .cc-accept:hover{background:#e0b000;border-color:#e0b000}
+  .cc-decline{background:transparent;color:#fff;border:2px solid #fff}
+  .cc-decline:hover{background:#fff;color:#1F1F1F}
+  .cc-banner button:focus-visible{outline:3px solid #F5C21B;outline-offset:2px}
+</style>
 </head>
 <body>
 
@@ -1154,6 +1169,7 @@
     <div>
       <a href="/en/terms.html">Terms &amp; Conditions</a>
       <a href="/en/privacy.html">Privacy Statement</a>
+      <a href="#" data-cc-open>Cookie settings</a>
     </div>
   </div>
 </footer>
@@ -1349,6 +1365,7 @@
         // Formulier verbergen, bedankt-scherm tonen
         document.getElementById('form-content').style.display = 'none';
         document.getElementById('form-thankyou').style.display = 'block';
+        if (window.vtlTrackLead) window.vtlTrackLead('EN');
       } else {
         throw new Error('Server error');
       }
@@ -1385,5 +1402,95 @@
     .catch(() => {});
 </script>
 
+<div class="cc-banner" id="cc-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <h3>May we measure visits?</h3>
+  <p>We use Google Analytics to see how many people visit our website and which pages they view. We only do this with your consent. You can change your choice at any time via “Cookie settings” at the bottom of the page. More information in our <a href="/en/privacy.html">privacy statement</a>.</p>
+  <div class="cc-actions">
+    <button type="button" class="cc-accept" id="cc-accept">Accept</button>
+    <button type="button" class="cc-decline" id="cc-decline">Decline</button>
+  </div>
+</div>
+<script>
+/* Google Analytics met cookietoestemming.
+   GA laadt pas na 'Accepteren'. De keuze wordt 12 maanden bewaard in de
+   first-party cookie 'vtl_consent' (geen localStorage/sessionStorage). */
+(function(){
+  var GA_ID = 'G-SSMLTVGZF0', COOKIE = 'vtl_consent', MAX_AGE = 60*60*24*365;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('consent', 'default', {
+    analytics_storage: 'denied', ad_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied'
+  });
+
+  var banner = document.getElementById('cc-banner');
+  var loaded = false;
+
+  function getChoice(){
+    var m = document.cookie.match(/(?:^|; )vtl_consent=(granted|denied)/);
+    return m ? m[1] : null;
+  }
+  function setChoice(v){
+    document.cookie = COOKIE + '=' + v + '; max-age=' + MAX_AGE + '; path=/; SameSite=Lax' +
+      (location.protocol === 'https:' ? '; Secure' : '');
+  }
+  function deleteGaCookies(){
+    var host = location.hostname, domains = ['', host, '.' + host.replace(/^www\./, '')];
+    document.cookie.split('; ').forEach(function(c){
+      var name = c.split('=')[0];
+      if (name === '_ga' || name.indexOf('_ga_') === 0) {
+        domains.forEach(function(d){
+          document.cookie = name + '=; max-age=0; path=/' + (d ? '; domain=' + d : '');
+        });
+      }
+    });
+  }
+  function loadGa(){
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  }
+  function show(){ banner.classList.add('cc-show'); }
+  function hide(){ banner.classList.remove('cc-show'); }
+
+  document.getElementById('cc-accept').addEventListener('click', function(){
+    setChoice('granted'); hide(); loadGa();
+  });
+  document.getElementById('cc-decline').addEventListener('click', function(){
+    setChoice('denied'); hide();
+    gtag('consent', 'update', { analytics_storage: 'denied' });
+    deleteGaCookies();
+  });
+  document.querySelectorAll('[data-cc-open]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); show(); });
+  });
+
+  /* Klikken op bellen / WhatsApp / mailen meten (alleen na toestemming) */
+  document.addEventListener('click', function(e){
+    if (!loaded) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (h.indexOf('tel:') === 0) gtag('event', 'klik_bellen');
+    else if (h.indexOf('https://wa.me/') === 0) gtag('event', 'klik_whatsapp');
+    else if (h.indexOf('mailto:') === 0) gtag('event', 'klik_mail');
+  });
+  /* Wordt aangeroepen door het contactformulier na succesvol versturen */
+  window.vtlTrackLead = function(taal){
+    if (loaded) gtag('event', 'generate_lead', { taal: taal });
+  };
+
+  var choice = getChoice();
+  if (choice === 'granted') loadGa();
+  else if (choice === null) show();
+})();
+</script>
 </body>
 </html>
