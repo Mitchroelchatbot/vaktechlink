@@ -1,7 +1,7 @@
 # Handoff — VakTechLink website
 
 Overdrachtsdocument voor het voortzetten van dit project in een nieuwe Claude-sessie
-(bijvoorbeeld vanaf een zakelijk Claude-account). Laatst bijgewerkt: 2 december 2026.
+(bijvoorbeeld vanaf een zakelijk Claude-account). Laatst bijgewerkt: 3 december 2026.
 
 ---
 
@@ -164,29 +164,25 @@ links, taalwissels heen en weer, slideshow, lightbox, formulierpayload per taal,
 
 ## 7. Openstaande punten
 
-### a) Analytics — bezoekersaantallen (de vraag die openstond)
-De site heeft **nu geen analytics en geen cookiebanner**. De vraag was: wat is de makkelijkste
-manier om te zien hoeveel bezoekers er komen, en of Google Analytics de juiste keuze is.
+### a) Analytics — AFGEROND (3 december 2026, PR #15)
+Google Analytics 4 draait live, meet-ID `G-SSMLTVGZF0` (property www.vaktechlink.nl).
+Gecontroleerd: banner verschijnt, na Accepteren komt de bezoeker binnen in Realtime.
 
-Nog niet beantwoord: ik kon de officiële prijs- en voorwaardenpagina's van Cloudflare en
-Netlify niet openen (hosts geblokkeerd in deze sandbox), en de blogs die ik wél kon lezen
-spraken elkaar tegen over de prijs van Netlify Analytics. **Niet beantwoorden uit het
-geheugen — dit moet geverifieerd worden op de officiële pagina's.**
-
-Wat er in grote lijnen speelt, nog te verifiëren:
-- **Google Analytics 4** is gratis, maar vraagt in Nederland om een cookie-/consentbanner
-  (AVG). Die banner is er nu niet, dus GA4 kiezen betekent ook een banner bouwen — extra werk
-  en slechter voor de conversie van een kleine site.
-- **Netlify Analytics** vraagt geen code en geen banner (server-side), maar kost geld. Onduidelijk
-  of dat nog een add-on per site is of inbegrepen in de huidige plannen. Het Netlify-project
-  draait op plan `nf_team_dev`.
-- **Cloudflare Web Analytics** is gratis en cookieloos; te verifiëren of het ook werkt op een
-  site die níét via Cloudflare DNS loopt (deze site loopt via Netlify).
-- **Google Search Console** is gratis en laat zien op welke zoektermen mensen binnenkomen —
-  goede aanvulling, los van welke analytics gekozen wordt.
-
-Advies voor de volgende sessie: eerst de officiële pagina's van deze opties lezen, dan één
-aanrader geven met de afweging "gratis vs. geen cookiebanner nodig", en pas daarna bouwen.
+- **Cookiebanner** op alle zes pagina's (NL/EN), Accepteren en Weigeren even prominent.
+  GA wordt **pas geladen na Accepteren** (geen tracking zonder toestemming).
+- Keuze 12 maanden in first-party cookie `vtl_consent` (`granted`/`denied`), dus geen
+  localStorage. Bij weigeren worden bestaande `_ga`-cookies verwijderd.
+- Consent Mode v2 standaard `denied`; Google signals en advertentiesignalen uit.
+- Link **Cookie-instellingen** in de footer (`data-cc-open`) heropent de banner.
+- Events: `generate_lead` (contactformulier, met `taal`), `klik_bellen`, `klik_whatsapp`,
+  `klik_mail`. Het formulier roept `window.vtlTrackLead(taal)` aan.
+- CSS staat in een tweede `<style>`-blok vlak voor `</head>`, banner + script vlak voor
+  `</body>`; de code is op alle zes pagina's identiek, alleen teksten/privacylink verschillen.
+- Privacyverklaring NL/EN: artikel 7 *Cookies en websitestatistieken*, Contact is nu artikel 8.
+- GA-instellingen: gebeurtenisgegevens 14 maanden bewaard, verwerkersovereenkomst
+  geaccepteerd (2 dec 2026), alle opties voor gegevens delen uit.
+- Nog te doen (optioneel): `generate_lead` als belangrijke gebeurtenis markeren zodra hij
+  voor het eerst binnenkomt; Google Search Console koppelen voor zoektermen.
 
 ### b) Foto's van Gino uit Google Drive
 Er staan 6 WhatsApp-foto's (15 okt 2026) in de Drive-map **Fotos Gino**
