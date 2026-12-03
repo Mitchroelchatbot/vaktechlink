@@ -138,6 +138,21 @@
     .page-header{padding:120px 5% 50px}
   }
 </style>
+<style>
+  /* COOKIEBANNER */
+  .cc-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:200;max-width:560px;margin:0 auto;background:#1F1F1F;color:#ddd;border-top:4px solid #F5C21B;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,0.35);padding:22px 24px;font-family:'Barlow',sans-serif;font-size:0.93rem;line-height:1.55;display:none}
+  .cc-banner.cc-show{display:block}
+  .cc-banner h3{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:800;color:#fff;margin:0 0 6px;letter-spacing:0.3px}
+  .cc-banner p{margin:0 0 16px;color:#ccc}
+  .cc-banner a{color:#F5C21B;text-decoration:underline}
+  .cc-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .cc-actions button{flex:1 1 140px;font-family:'Barlow',sans-serif;font-size:0.95rem;font-weight:700;padding:12px 18px;border-radius:6px;cursor:pointer;transition:background 0.2s,color 0.2s}
+  .cc-accept{background:#F5C21B;color:#1F1F1F;border:2px solid #F5C21B}
+  .cc-accept:hover{background:#e0b000;border-color:#e0b000}
+  .cc-decline{background:transparent;color:#fff;border:2px solid #fff}
+  .cc-decline:hover{background:#fff;color:#1F1F1F}
+  .cc-banner button:focus-visible{outline:3px solid #F5C21B;outline-offset:2px}
+</style>
 </head>
 <body>
 
@@ -199,7 +214,7 @@
   </ul>
 
   <h2>3. Met wie delen wij gegevens?</h2>
-  <p>Persoonsgegevens worden alleen gedeeld met uitvoerders die de overeengekomen werkzaamheden uitvoeren, voor zover dat noodzakelijk is voor de uitvoering van de opdracht. Met uitvoerders worden afspraken gemaakt om uw gegevens zorgvuldig en uitsluitend volgens instructie te verwerken. Verder delen wij geen persoonsgegevens met derden, tenzij wij daartoe wettelijk verplicht zijn.</p>
+  <p>Persoonsgegevens worden alleen gedeeld met uitvoerders die de overeengekomen werkzaamheden uitvoeren, voor zover dat noodzakelijk is voor de uitvoering van de opdracht. Met uitvoerders worden afspraken gemaakt om uw gegevens zorgvuldig en uitsluitend volgens instructie te verwerken. Verder delen wij geen persoonsgegevens met derden, tenzij wij daartoe wettelijk verplicht zijn, met uitzondering van websitestatistieken via Google Analytics na uw toestemming (zie artikel 7).</p>
 
   <h2>4. Bewaartermijnen</h2>
   <p>Wij bewaren persoonsgegevens niet langer dan noodzakelijk voor de hierboven genoemde doeleinden, tenzij een langere bewaartermijn wettelijk verplicht is (bijvoorbeeld fiscale bewaarplicht van zeven jaar).</p>
@@ -211,7 +226,13 @@
   <p>U heeft het recht om uw persoonsgegevens in te zien, te laten corrigeren of te laten verwijderen. Ook kunt u bezwaar maken tegen de verwerking of vragen om beperking daarvan. U kunt hiervoor contact opnemen via <a href="mailto:info@vaktechlink.nl" style="color:var(--geel);text-decoration:underline">info@vaktechlink.nl</a>.</p>
   <p>Daarnaast heeft u het recht een klacht in te dienen bij de Autoriteit Persoonsgegevens.</p>
 
-  <h2>7. Contact</h2>
+  <h2>7. Cookies en websitestatistieken</h2>
+  <p>Wij gebruiken Google Analytics om te meten hoeveel bezoekers onze website heeft en welke pagina's zij bekijken. Zo kunnen wij de website verbeteren. Google Analytics wordt <strong>alleen geladen als u daar via de cookiemelding toestemming voor geeft</strong>. Weigert u, dan worden er geen analytische cookies geplaatst en geen statistieken verzameld.</p>
+  <p>Bij toestemming plaatst Google Analytics de cookies <em>_ga</em> en <em>_ga_*</em> (bewaartermijn maximaal 2 jaar). Wij hebben Google Analytics zo ingesteld dat gegevens niet worden gebruikt voor advertenties of gedeeld met andere Google-diensten. Google treedt op als verwerker; hierbij kunnen gegevens worden doorgegeven aan servers buiten de Europese Economische Ruimte. Google is daarvoor aangesloten bij het EU-VS Data Privacy Framework.</p>
+  <p>Daarnaast plaatsen wij één functionele cookie, <em>vtl_consent</em>, waarin uw keuze (toestemming of weigering) 12 maanden wordt onthouden, zodat de melding niet bij elk bezoek terugkomt.</p>
+  <p>U kunt uw toestemming op elk moment wijzigen of intrekken via <a href="#" data-cc-open style="color:var(--geel);text-decoration:underline">Cookie-instellingen</a> (ook onderaan elke pagina).</p>
+
+  <h2>8. Contact</h2>
   <p>Voor vragen over deze privacyverklaring of de verwerking van uw gegevens kunt u contact opnemen met:</p>
   <p><strong>VakTechLink</strong><br>
   📧 <a href="mailto:info@vaktechlink.nl" style="color:var(--geel);text-decoration:underline">info@vaktechlink.nl</a><br>
@@ -251,6 +272,7 @@
     <div>
       <a href="voorwaarden.html">Algemene voorwaarden</a>
       <a href="privacy.html">Privacyverklaring</a>
+      <a href="#" data-cc-open>Cookie-instellingen</a>
     </div>
   </div>
 </footer>
@@ -258,5 +280,95 @@
   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.149-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
 </a>
 
+<div class="cc-banner" id="cc-banner" role="dialog" aria-live="polite" aria-label="Cookietoestemming">
+  <h3>Mogen we bezoeken meten?</h3>
+  <p>We gebruiken Google Analytics om te zien hoeveel mensen onze website bezoeken en welke pagina's ze bekijken. Dat doen we alleen als je daar toestemming voor geeft. Je keuze kun je altijd wijzigen via “Cookie-instellingen” onderaan de pagina. Meer info in onze <a href="privacy.html">privacyverklaring</a>.</p>
+  <div class="cc-actions">
+    <button type="button" class="cc-accept" id="cc-accept">Accepteren</button>
+    <button type="button" class="cc-decline" id="cc-decline">Weigeren</button>
+  </div>
+</div>
+<script>
+/* Google Analytics met cookietoestemming.
+   GA laadt pas na 'Accepteren'. De keuze wordt 12 maanden bewaard in de
+   first-party cookie 'vtl_consent' (geen localStorage/sessionStorage). */
+(function(){
+  var GA_ID = 'G-SSMLTVGZF0', COOKIE = 'vtl_consent', MAX_AGE = 60*60*24*365;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('consent', 'default', {
+    analytics_storage: 'denied', ad_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied'
+  });
+
+  var banner = document.getElementById('cc-banner');
+  var loaded = false;
+
+  function getChoice(){
+    var m = document.cookie.match(/(?:^|; )vtl_consent=(granted|denied)/);
+    return m ? m[1] : null;
+  }
+  function setChoice(v){
+    document.cookie = COOKIE + '=' + v + '; max-age=' + MAX_AGE + '; path=/; SameSite=Lax' +
+      (location.protocol === 'https:' ? '; Secure' : '');
+  }
+  function deleteGaCookies(){
+    var host = location.hostname, domains = ['', host, '.' + host.replace(/^www\./, '')];
+    document.cookie.split('; ').forEach(function(c){
+      var name = c.split('=')[0];
+      if (name === '_ga' || name.indexOf('_ga_') === 0) {
+        domains.forEach(function(d){
+          document.cookie = name + '=; max-age=0; path=/' + (d ? '; domain=' + d : '');
+        });
+      }
+    });
+  }
+  function loadGa(){
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  }
+  function show(){ banner.classList.add('cc-show'); }
+  function hide(){ banner.classList.remove('cc-show'); }
+
+  document.getElementById('cc-accept').addEventListener('click', function(){
+    setChoice('granted'); hide(); loadGa();
+  });
+  document.getElementById('cc-decline').addEventListener('click', function(){
+    setChoice('denied'); hide();
+    gtag('consent', 'update', { analytics_storage: 'denied' });
+    deleteGaCookies();
+  });
+  document.querySelectorAll('[data-cc-open]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); show(); });
+  });
+
+  /* Klikken op bellen / WhatsApp / mailen meten (alleen na toestemming) */
+  document.addEventListener('click', function(e){
+    if (!loaded) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (h.indexOf('tel:') === 0) gtag('event', 'klik_bellen');
+    else if (h.indexOf('https://wa.me/') === 0) gtag('event', 'klik_whatsapp');
+    else if (h.indexOf('mailto:') === 0) gtag('event', 'klik_mail');
+  });
+  /* Wordt aangeroepen door het contactformulier na succesvol versturen */
+  window.vtlTrackLead = function(taal){
+    if (loaded) gtag('event', 'generate_lead', { taal: taal });
+  };
+
+  var choice = getChoice();
+  if (choice === 'granted') loadGa();
+  else if (choice === null) show();
+})();
+</script>
 </body>
 </html>
