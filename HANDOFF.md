@@ -181,8 +181,12 @@ Gecontroleerd: banner verschijnt, na Accepteren komt de bezoeker binnen in Realt
 - Privacyverklaring NL/EN: artikel 7 *Cookies en websitestatistieken*, Contact is nu artikel 8.
 - GA-instellingen: gebeurtenisgegevens 14 maanden bewaard, verwerkersovereenkomst
   geaccepteerd (2 dec 2026), alle opties voor gegevens delen uit.
+- `sitemap.xml` (6 pagina's met hreflang) en `robots.txt` (blokkeert `/admin/`) staan in de root.
+  Bij nieuwe pagina's de sitemap bijwerken.
 - Nog te doen (optioneel): `generate_lead` als belangrijke gebeurtenis markeren zodra hij
-  voor het eerst binnenkomt; Google Search Console koppelen voor zoektermen.
+  voor het eerst binnenkomt; Google Search Console koppelen (voorkeur: Domein-property via
+  DNS-TXT-record; verificatie via GA werkt niet omdat GA pas na toestemming laadt) en daar
+  `sitemap.xml` indienen.
 
 ### b) Foto's van Gino uit Google Drive
 Er staan 6 WhatsApp-foto's (15 okt 2026) in de Drive-map **Fotos Gino**
