@@ -181,6 +181,8 @@ Gecontroleerd: banner verschijnt, na Accepteren komt de bezoeker binnen in Realt
 - Privacyverklaring NL/EN: artikel 7 *Cookies en websitestatistieken*, Contact is nu artikel 8.
 - GA-instellingen: gebeurtenisgegevens 14 maanden bewaard, verwerkersovereenkomst
   geaccepteerd (2 dec 2026), alle opties voor gegevens delen uit.
+- Primair domein is `https://vaktechlink.nl` (zonder www; www stuurt door via 301). Canonicals,
+  hreflang en sitemap gebruiken daarom het adres zonder www.
 - `sitemap.xml` (6 pagina's met hreflang) en `robots.txt` (blokkeert `/admin/`) staan in de root.
   Bij nieuwe pagina's de sitemap bijwerken.
 - Nog te doen (optioneel): `generate_lead` als belangrijke gebeurtenis markeren zodra hij
