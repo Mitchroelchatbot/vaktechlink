@@ -472,15 +472,15 @@
 
 
   /* PROJECTEN — fotoraster over de volle breedte */
-  .projecten-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  .project-tegel{position:relative;display:block;padding:0;border:none;border-radius:10px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:var(--donker-card);box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+  .projecten-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+  .projecten-grid .project-tegel:nth-child(n+9){display:none}
+  .project-tegel{position:relative;display:block;padding:0;border:none;border-radius:8px;overflow:hidden;aspect-ratio:1/1;cursor:pointer;background:var(--donker-card);box-shadow:0 2px 10px rgba(0,0,0,0.08)}
   .project-tegel img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s}
   .project-tegel:hover img{transform:scale(1.06)}
   .project-tegel:focus-visible{outline:3px solid var(--geel);outline-offset:2px}
   .project-caption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(to top,rgba(0,0,0,0.75),rgba(0,0,0,0));color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:1rem;text-align:left;opacity:0;transition:opacity 0.3s}
-  .project-tegel:hover .project-caption,.project-tegel:focus-visible .project-caption{opacity:1}
-  @media(hover:none){.project-caption{opacity:1}}
-  @media(max-width:768px){.projecten-grid{grid-template-columns:repeat(2,1fr);gap:10px}.project-caption{font-size:0.88rem;padding:20px 8px 8px}}
+  .project-caption{display:none}
+  @media(max-width:768px){.projecten-grid{grid-template-columns:repeat(4,1fr);gap:8px}.projecten-grid .project-tegel:nth-child(n+5){display:none}}
   .projecten .voorna{margin:0 auto 72px}
   /* PROJECTEN — slideshow */
   .projecten{background:var(--lichtgrijs)}
