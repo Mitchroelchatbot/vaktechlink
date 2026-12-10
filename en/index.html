@@ -282,6 +282,37 @@
   .dienst-name{font-weight:700;color:var(--donker);font-size:0.92rem}
   /* Klikbare dienstkaarten: alleen cursor, geen visueel verschil */
   .dienst-card[data-lightbox]{cursor:pointer}
+
+  /* DIENSTKAARTEN MET FOTO (heel licht, duidelijker bij hover) */
+  .dienst-card{position:relative;overflow:hidden}
+  .dienst-card.foto::before{content:'';position:absolute;inset:0;background:var(--foto) center/cover no-repeat;opacity:0.2;transition:opacity 0.35s,transform 0.5s;}
+  .dienst-card.foto:hover::before{opacity:0.4;transform:scale(1.06)}
+  .dienst-card.foto > *{position:relative}
+  .dienst-card.foto .dienst-name{text-shadow:0 0 6px #fff,0 0 2px #fff}
+
+  /* WERKWIJZE: heel lichte foto als achtergrond */
+  #werkwijze{position:relative;overflow:hidden}
+  #werkwijze::before{content:'';position:absolute;inset:0;background:url('/images/achtergrond-werkwijze.jpg') center/cover no-repeat;opacity:0.07;pointer-events:none}
+  #werkwijze > .section-inner{position:relative}
+
+  /* CONTACT: gedempte foto achter het donkere blok */
+  .contact::after{content:'';position:absolute;inset:0;background:url('/images/achtergrond-contact.jpg') center/cover no-repeat;opacity:0.12;pointer-events:none}
+  .contact-inner{position:relative;z-index:1}
+
+  /* VOOR/NA-SCHUIFBALK */
+  .voorna{margin:56px auto 0;max-width:460px;text-align:center}
+  .voorna-title{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:800;color:var(--donker);margin-bottom:6px}
+  .voorna-sub{font-size:0.92rem;color:var(--grijs);margin-bottom:18px}
+  .voorna-wrap{--pos:50%;position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.12);user-select:none;background:#ddd}
+  .voorna-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .voorna-wrap .voorna-voor{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+  .voorna-line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--geel);pointer-events:none}
+  .voorna-knob{position:absolute;top:50%;left:var(--pos);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--geel);color:var(--donker);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;box-shadow:0 2px 10px rgba(0,0,0,0.3);pointer-events:none}
+  .voorna-label{position:absolute;top:14px;padding:4px 10px;border-radius:4px;background:rgba(31,31,31,0.75);color:#fff;font-size:0.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;pointer-events:none}
+  .voorna-label.l{left:14px}
+  .voorna-label.r{right:14px}
+  .voorna-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+  .voorna-range:focus-visible + .voorna-line{box-shadow:0 0 0 3px rgba(245,194,27,0.5)}
   /* Lightbox (fotogalerij per dienst) */
   .lightbox{
     position:fixed;inset:0;z-index:1000;
@@ -813,20 +844,20 @@
     <p class="section-sub fade-up">From extensions to finishing, from air conditioning to painting — we connect private clients and businesses with trusted specialists from our network.</p>
 
     <div class="diensten-grid fade-up">
-      <div class="dienst-card"><div class="dienst-icon">🏗️</div><div class="dienst-name">Extension</div></div>
-      <div class="dienst-card" data-lightbox="renovatie"><div class="dienst-icon">🔨</div><div class="dienst-name">Renovation</div></div>
-      <div class="dienst-card" data-lightbox="badkamer"><div class="dienst-icon">🛁</div><div class="dienst-name">Bathroom</div></div>
-      <div class="dienst-card"><div class="dienst-icon">🚿</div><div class="dienst-name">Toilet</div></div>
-      <div class="dienst-card" data-lightbox="vloeren"><div class="dienst-icon">🪵</div><div class="dienst-name">Flooring</div></div>
-      <div class="dienst-card"><div class="dienst-icon">🌡️</div><div class="dienst-name">Underfloor heating</div></div>
+      <div class="dienst-card foto" data-lightbox="aanbouw" style="--foto:url('/images/kaart-aanbouw.jpg')"><div class="dienst-icon">🏗️</div><div class="dienst-name">Extension</div></div>
+      <div class="dienst-card foto" data-lightbox="renovatie" style="--foto:url('/images/kaart-renovatie.jpg')"><div class="dienst-icon">🔨</div><div class="dienst-name">Renovation</div></div>
+      <div class="dienst-card foto" data-lightbox="badkamer" style="--foto:url('/images/kaart-badkamer.jpg')"><div class="dienst-icon">🛁</div><div class="dienst-name">Bathroom</div></div>
+      <div class="dienst-card foto" data-lightbox="toilet" style="--foto:url('/images/kaart-toilet.jpg')"><div class="dienst-icon">🚿</div><div class="dienst-name">Toilet</div></div>
+      <div class="dienst-card foto" data-lightbox="vloeren" style="--foto:url('/images/kaart-vloeren.jpg')"><div class="dienst-icon">🪵</div><div class="dienst-name">Flooring</div></div>
+      <div class="dienst-card foto" data-lightbox="vloerverwarming" style="--foto:url('/images/kaart-vloerverwarming.jpg')"><div class="dienst-icon">🌡️</div><div class="dienst-name">Underfloor heating</div></div>
       <div class="dienst-card"><div class="dienst-icon">❄️</div><div class="dienst-name">Air conditioning</div></div>
-      <div class="dienst-card"><div class="dienst-icon">🏠</div><div class="dienst-name">Plastering</div></div>
-      <div class="dienst-card"><div class="dienst-icon">🎨</div><div class="dienst-name">Painting</div></div>
+      <div class="dienst-card foto" data-lightbox="stucwerk" style="--foto:url('/images/kaart-stucwerk.jpg')"><div class="dienst-icon">🏠</div><div class="dienst-name">Plastering</div></div>
+      <div class="dienst-card foto" data-lightbox="schilderen" style="--foto:url('/images/kaart-schilderen.jpg')"><div class="dienst-icon">🎨</div><div class="dienst-name">Painting</div></div>
       <div class="dienst-card"><div class="dienst-icon">⚡</div><div class="dienst-name">Electrical</div></div>
-      <div class="dienst-card"><div class="dienst-icon">🔧</div><div class="dienst-name">Plumbing</div></div>
-      <div class="dienst-card" data-lightbox="kozijnen"><div class="dienst-icon">🪟</div><div class="dienst-name">Window frames</div></div>
+      <div class="dienst-card foto" data-lightbox="loodgieterswerk" style="--foto:url('/images/kaart-loodgieterswerk.jpg')"><div class="dienst-icon">🔧</div><div class="dienst-name">Plumbing</div></div>
+      <div class="dienst-card foto" data-lightbox="kozijnen" style="--foto:url('/images/kaart-kozijnen.jpg')"><div class="dienst-icon">🪟</div><div class="dienst-name">Window frames</div></div>
       <div class="dienst-card"><div class="dienst-icon">🏘️</div><div class="dienst-name">Dormer windows</div></div>
-      <div class="dienst-card" data-lightbox="tuinrenovatie"><div class="dienst-icon">🌳</div><div class="dienst-name">Garden renovation</div></div>
+      <div class="dienst-card foto" data-lightbox="tuinrenovatie" style="--foto:url('/images/kaart-tuinrenovatie.jpg')"><div class="dienst-icon">🌳</div><div class="dienst-name">Garden renovation</div></div>
       <div class="dienst-card niks">
         <div class="niks-icon">✨</div>
         <div class="niks-title">No request too unusual</div>
@@ -981,7 +1012,14 @@
     <p class="section-sub fade-up">A selection of the projects we have completed.</p>
     <div class="slideshow fade-up" id="projecten-slideshow" aria-roledescription="carousel" aria-label="Completed projects">
       <div class="slideshow-track">
-        <div class="slide active"><img src="/images/project-tuin-1.jpeg" alt="Garden landscaping with ambient lighting" loading="lazy"><div class="slide-caption">Garden landscaping with ambient lighting</div></div>
+        <div class="slide active"><img src="/images/slide-aanbouw-hoekpui.jpg" alt="Extension with timber slats and glass corner"><div class="slide-caption">Extension with timber slats and glass corner</div></div>
+        <div class="slide"><img src="/images/slide-badkamer-natuursteen.jpg" alt="Bathroom with freestanding bath and walk-in shower" loading="lazy"><div class="slide-caption">Bathroom with freestanding bath and walk-in shower</div></div>
+        <div class="slide"><img src="/images/slide-badkamer-brons-na.jpg" alt="Bathroom with herringbone tiles and copper taps" loading="lazy"><div class="slide-caption">Bathroom with herringbone tiles and copper taps</div></div>
+        <div class="slide"><img src="/images/slide-keuken-kookeiland-2.jpg" alt="Kitchen renovation with cooking island" loading="lazy"><div class="slide-caption">Kitchen renovation with cooking island</div></div>
+        <div class="slide"><img src="/images/slide-badkamer-groen.jpg" alt="Bathroom with curved tiled wall" loading="lazy"><div class="slide-caption">Bathroom with curved tiled wall</div></div>
+        <div class="slide"><img src="/images/slide-kozijnen-groen.jpg" alt="New uPVC frame with French doors" loading="lazy"><div class="slide-caption">New uPVC frame with French doors</div></div>
+        <div class="slide"><img src="/images/slide-badkamer-beige.jpg" alt="Bathroom with bath and double washbasin" loading="lazy"><div class="slide-caption">Bathroom with bath and double washbasin</div></div>
+        <div class="slide"><img src="/images/project-tuin-1.jpeg" alt="Garden landscaping with ambient lighting" loading="lazy"><div class="slide-caption">Garden landscaping with ambient lighting</div></div>
         <div class="slide"><img src="/images/project-badkamer-1.jpeg" alt="Bathroom renovation" loading="lazy"><div class="slide-caption">Bathroom renovation</div></div>
         <div class="slide"><img src="/images/project-kozijnen-2.jpeg" alt="Window frame replacement" loading="lazy"><div class="slide-caption">Window frame replacement</div></div>
         <div class="slide"><img src="/images/project-tuin-2.jpeg" alt="Sleek garden with paving" loading="lazy"><div class="slide-caption">Sleek garden with paving</div></div>
@@ -996,6 +1034,18 @@
       <button class="slideshow-arrow prev" type="button" aria-label="Previous photo">&#8249;</button>
       <button class="slideshow-arrow next" type="button" aria-label="Next photo">&#8250;</button>
       <div class="slideshow-dots" role="tablist" aria-label="Choose a photo"></div>
+    </div>
+    <div class="voorna fade-up">
+      <h3 class="voorna-title">Before &amp; after</h3>
+      <p class="voorna-sub">Bathroom renovation: drag the slider to see the difference.</p>
+      <div class="voorna-wrap" id="voorna">
+        <img src="/images/voorna-badkamer-na.jpg" alt="Bathroom after the renovation: herringbone tiles, LED mirrors and copper tap" loading="lazy">
+        <img class="voorna-voor" src="/images/voorna-badkamer-voor.jpg" alt="Bathroom before the renovation: old tiles and bare pipes" loading="lazy">
+        <span class="voorna-label l">Before</span><span class="voorna-label r">After</span>
+        <input class="voorna-range" type="range" min="0" max="100" value="50" aria-label="Slide between before and after">
+        <div class="voorna-line"></div>
+        <div class="voorna-knob" aria-hidden="true">&#8249;&#8250;</div>
+      </div>
     </div>
   </div>
 </section>
@@ -1271,10 +1321,16 @@
   // Diensten-lightbox (fotogalerij per dienst)
   (function() {
     const galleries = {
-      renovatie: ['/images/project-renovatie-2.jpeg'],
-      badkamer: ['/images/project-badkamer-1.jpeg', '/images/project-badkamer-2.jpeg', '/images/project-badkamer-3.jpeg'],
-      vloeren: ['/images/project-vloer.jpeg'],
-      kozijnen: ['/images/project-kozijnen-2.jpeg'],
+      aanbouw: ['/images/gino-aanbouw-lamellen.jpg', '/images/gino-aanbouw-hoekpui.jpg', '/images/gino-aanbouw-ruwbouw.jpg', '/images/gino-aanbouw-lichtstraat-1.jpg', '/images/gino-aanbouw-lichtstraat-2.jpg'],
+      renovatie: ['/images/gino-keuken-kookeiland-2.jpg', '/images/gino-keuken-kookeiland-1.jpg', '/images/gino-woonkamer-greige.jpg', '/images/project-renovatie-2.jpeg'],
+      badkamer: ['/images/gino-badkamer-natuursteen.jpg', '/images/gino-badkamer-brons-na.jpg', '/images/gino-badkamer-groen.jpg', '/images/gino-badkamer-dakkapel.jpg', '/images/gino-badkamer-beige.jpg', '/images/project-badkamer-1.jpeg', '/images/project-badkamer-2.jpeg', '/images/project-badkamer-3.jpeg'],
+      toilet: ['/images/gino-toilet-natuursteen.jpg', '/images/gino-toilet-brons.jpg'],
+      vloeren: ['/images/gino-vloer-pvc-visgraat.jpg', '/images/gino-vloer-tegels.jpg', '/images/project-vloer.jpeg'],
+      vloerverwarming: ['/images/gino-vloerverwarming-1.jpg', '/images/gino-vloerverwarming-2.jpg'],
+      stucwerk: ['/images/gino-aanbouw-lichtstraat-2.jpg', '/images/gino-aanbouw-lichtstraat-1.jpg'],
+      schilderen: ['/images/gino-woonkamer-greige.jpg', '/images/gino-keuken-kookeiland-1.jpg'],
+      loodgieterswerk: ['/images/gino-badkamer-brons-voor.jpg', '/images/gino-badkamer-brons-leidingen.jpg', '/images/gino-badkamer-brons-tegelwerk.jpg', '/images/gino-badkamer-brons-na.jpg'],
+      kozijnen: ['/images/gino-kozijnen-groen.jpg', '/images/gino-kozijnen-antraciet.jpg', '/images/gino-kozijnen-gevel.jpg', '/images/project-kozijnen-2.jpeg'],
       tuinrenovatie: ['/images/project-tuin-1.jpeg', '/images/project-tuin-2.jpeg', '/images/project-tuin-3.jpeg', '/images/project-tuin-4.jpeg', '/images/project-tuin-5.jpeg', '/images/project-tuin-panorama-1.jpeg', '/images/project-tuin-panorama-2.jpeg']
     };
     const lb = document.getElementById('lightbox');
@@ -1379,6 +1435,16 @@
       btn.textContent = 'Send request →';
     }
   }
+
+  /* Voor/na-schuifbalk */
+  (function(){
+    const wrap = document.getElementById('voorna');
+    if (!wrap) return;
+    const range = wrap.querySelector('.voorna-range');
+    const set = () => wrap.style.setProperty('--pos', range.value + '%');
+    range.addEventListener('input', set);
+    set();
+  })();
 </script>
 
 <script>
