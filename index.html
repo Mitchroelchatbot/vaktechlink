@@ -302,7 +302,11 @@
   .contact-inner{position:relative;z-index:1}
 
   /* VOOR/NA-SCHUIFBALK */
-  .voorna{margin:56px auto 0;max-width:460px;text-align:center}
+  .voorna{margin:56px auto 0;max-width:1100px;text-align:center}
+  .voorna-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .voorna-item{margin:0}
+  .voorna-item figcaption{margin-top:10px;font-weight:700;color:var(--donker);font-size:0.95rem}
+  @media(max-width:768px){.voorna-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto;gap:28px}}
   .voorna-title{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:800;color:var(--donker);margin-bottom:6px}
   .voorna-sub{font-size:0.92rem;color:var(--grijs);margin-bottom:18px}
   .voorna-wrap{--pos:50%;position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.12);user-select:none;background:#ddd}
@@ -1043,14 +1047,41 @@
     </div>
     <div class="voorna fade-up">
       <h3 class="voorna-title">Voor &amp; na</h3>
-      <p class="voorna-sub">Badkamerrenovatie: sleep de schuif om het verschil te zien.</p>
-      <div class="voorna-wrap" id="voorna">
-        <img src="images/voorna-badkamer-na.jpg" alt="Badkamer na de renovatie: visgraattegels, LED-spiegels en koperen kraan" loading="lazy">
-        <img class="voorna-voor" src="images/voorna-badkamer-voor.jpg" alt="Badkamer vóór de renovatie: oude tegels en kale leidingen" loading="lazy">
-        <span class="voorna-label l">Voor</span><span class="voorna-label r">Na</span>
-        <input class="voorna-range" type="range" min="0" max="100" value="50" aria-label="Schuif tussen voor en na">
-        <div class="voorna-line"></div>
-        <div class="voorna-knob" aria-hidden="true">&#8249;&#8250;</div>
+      <p class="voorna-sub">Sleep de schuif om het verschil te zien.</p>
+      <div class="voorna-grid">
+        <figure class="voorna-item">
+          <div class="voorna-wrap">
+            <img src="images/voorna-badkamer-na.jpg" alt="Badkamer na de renovatie: visgraattegels, LED-spiegels en koperen kraan" loading="lazy">
+            <img class="voorna-voor" src="images/voorna-badkamer-voor.jpg" alt="Badkamer vóór de renovatie: oude tegels en kale leidingen" loading="lazy">
+            <span class="voorna-label l">Voor</span><span class="voorna-label r">Na</span>
+            <input class="voorna-range" type="range" min="0" max="100" value="50" aria-label="Schuif tussen voor en na: Badkamer">
+            <div class="voorna-line"></div>
+            <div class="voorna-knob" aria-hidden="true">&#8249;&#8250;</div>
+          </div>
+          <figcaption>Badkamer</figcaption>
+        </figure>
+        <figure class="voorna-item">
+          <div class="voorna-wrap">
+            <img src="images/voorna-toilet-na.jpg" alt="Toilet na de renovatie: zwevend toilet, nieuwe tegelvloer en strakke wanden" loading="lazy">
+            <img class="voorna-voor" src="images/voorna-toilet-voor.jpg" alt="Toilet vóór de renovatie: kale wanden en nieuwe kozijnen in de dakkapel" loading="lazy">
+            <span class="voorna-label l">Voor</span><span class="voorna-label r">Na</span>
+            <input class="voorna-range" type="range" min="0" max="100" value="50" aria-label="Schuif tussen voor en na: Toilet">
+            <div class="voorna-line"></div>
+            <div class="voorna-knob" aria-hidden="true">&#8249;&#8250;</div>
+          </div>
+          <figcaption>Toilet</figcaption>
+        </figure>
+        <figure class="voorna-item">
+          <div class="voorna-wrap">
+            <img src="images/voorna-woonkamer-na.jpg" alt="Woonkamer na de verbouwing: nieuwe pui, verlaagd plafond met spots en keuken" loading="lazy">
+            <img class="voorna-voor" src="images/voorna-woonkamer-voor.jpg" alt="Woonkamer vóór de verbouwing: oude parketvloer en gordijnen" loading="lazy">
+            <span class="voorna-label l">Voor</span><span class="voorna-label r">Na</span>
+            <input class="voorna-range" type="range" min="0" max="100" value="50" aria-label="Schuif tussen voor en na: Woonkamer &amp; keuken">
+            <div class="voorna-line"></div>
+            <div class="voorna-knob" aria-hidden="true">&#8249;&#8250;</div>
+          </div>
+          <figcaption>Woonkamer &amp; keuken</figcaption>
+        </figure>
       </div>
     </div>
   </div>
@@ -1448,12 +1479,12 @@
 
   /* Voor/na-schuifbalk */
   (function(){
-    const wrap = document.getElementById('voorna');
-    if (!wrap) return;
-    const range = wrap.querySelector('.voorna-range');
-    const set = () => wrap.style.setProperty('--pos', range.value + '%');
-    range.addEventListener('input', set);
-    set();
+    document.querySelectorAll('.voorna-wrap').forEach(wrap => {
+      const range = wrap.querySelector('.voorna-range');
+      const set = () => wrap.style.setProperty('--pos', range.value + '%');
+      range.addEventListener('input', set);
+      set();
+    });
   })();
 </script>
 
