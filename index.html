@@ -285,10 +285,12 @@
 
   /* DIENSTKAARTEN MET FOTO (heel licht, duidelijker bij hover) */
   .dienst-card{position:relative;overflow:hidden}
-  .dienst-card.foto::before{content:'';position:absolute;inset:0;background:var(--foto) center/cover no-repeat;opacity:0.2;transition:opacity 0.35s,transform 0.5s;}
-  .dienst-card.foto:hover::before{opacity:0.4;transform:scale(1.06)}
+  .dienst-card.foto{display:flex;align-items:flex-end;justify-content:center;min-height:118px;padding:12px 10px}
+  .dienst-card.foto::before{content:'';position:absolute;inset:0;background:var(--foto) center/cover no-repeat;opacity:0.6;transition:opacity 0.35s,transform 0.5s;}
+  .dienst-card.foto:hover::before{opacity:0.9;transform:scale(1.06)}
   .dienst-card.foto > *{position:relative}
-  .dienst-card.foto .dienst-name{text-shadow:0 0 6px #fff,0 0 2px #fff}
+  .dienst-card.foto .dienst-icon{display:none}
+  .dienst-card.foto .dienst-name{background:rgba(255,255,255,0.9);padding:5px 10px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
 
   /* WERKWIJZE: heel lichte foto als achtergrond */
   #werkwijze{position:relative;overflow:hidden}
@@ -848,7 +850,7 @@
       <div class="dienst-card foto" data-lightbox="badkamer" style="--foto:url('images/kaart-badkamer.jpg')"><div class="dienst-icon">🛁</div><div class="dienst-name">Badkamer</div></div>
       <div class="dienst-card foto" data-lightbox="toilet" style="--foto:url('images/kaart-toilet.jpg')"><div class="dienst-icon">🚿</div><div class="dienst-name">Toilet</div></div>
       <div class="dienst-card foto" data-lightbox="vloeren" style="--foto:url('images/kaart-vloeren.jpg')"><div class="dienst-icon">🪵</div><div class="dienst-name">Vloeren</div></div>
-      <div class="dienst-card foto" data-lightbox="vloerverwarming" style="--foto:url('images/kaart-vloerverwarming.jpg')"><div class="dienst-icon">🌡️</div><div class="dienst-name">Vloerverwarming</div></div>
+      <div class="dienst-card" data-lightbox="vloerverwarming"><div class="dienst-icon">🌡️</div><div class="dienst-name">Vloerverwarming</div></div>
       <div class="dienst-card"><div class="dienst-icon">❄️</div><div class="dienst-name">Airco's</div></div>
       <div class="dienst-card foto" data-lightbox="stucwerk" style="--foto:url('images/kaart-stucwerk.jpg')"><div class="dienst-icon">🏠</div><div class="dienst-name">Stucwerk</div></div>
       <div class="dienst-card foto" data-lightbox="schilderen" style="--foto:url('images/kaart-schilderen.jpg')"><div class="dienst-icon">🎨</div><div class="dienst-name">Schilderen</div></div>
@@ -1327,7 +1329,7 @@
       vloerverwarming: ['images/gino-vloerverwarming-1.jpg', 'images/gino-vloerverwarming-2.jpg'],
       stucwerk: ['images/gino-aanbouw-lichtstraat-2.jpg', 'images/gino-aanbouw-lichtstraat-1.jpg'],
       schilderen: ['images/gino-woonkamer-greige.jpg', 'images/gino-keuken-kookeiland-1.jpg'],
-      loodgieterswerk: ['images/gino-badkamer-brons-voor.jpg', 'images/gino-badkamer-brons-leidingen.jpg', 'images/gino-badkamer-brons-tegelwerk.jpg', 'images/gino-badkamer-brons-na.jpg'],
+      loodgieterswerk: ['images/gino-toilet-brons.jpg', 'images/gino-badkamer-brons-na.jpg', 'images/gino-badkamer-brons-voor.jpg', 'images/gino-badkamer-brons-leidingen.jpg', 'images/gino-badkamer-brons-tegelwerk.jpg'],
       kozijnen: ['images/gino-kozijnen-groen.jpg', 'images/gino-kozijnen-antraciet.jpg', 'images/gino-kozijnen-gevel.jpg', 'images/project-kozijnen-2.jpeg'],
       tuinrenovatie: ['images/project-tuin-1.jpeg', 'images/project-tuin-2.jpeg', 'images/project-tuin-3.jpeg', 'images/project-tuin-4.jpeg', 'images/project-tuin-5.jpeg', 'images/project-tuin-panorama-1.jpeg', 'images/project-tuin-panorama-2.jpeg']
     };
