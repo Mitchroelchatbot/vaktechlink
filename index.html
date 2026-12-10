@@ -470,6 +470,18 @@
   }
   .werkwijze-niks strong{color:var(--donker);font-weight:800}
 
+
+  /* PROJECTEN — fotoraster over de volle breedte */
+  .projecten-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .project-tegel{position:relative;display:block;padding:0;border:none;border-radius:10px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:var(--donker-card);box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+  .project-tegel img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s}
+  .project-tegel:hover img{transform:scale(1.06)}
+  .project-tegel:focus-visible{outline:3px solid var(--geel);outline-offset:2px}
+  .project-caption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(to top,rgba(0,0,0,0.75),rgba(0,0,0,0));color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:1rem;text-align:left;opacity:0;transition:opacity 0.3s}
+  .project-tegel:hover .project-caption,.project-tegel:focus-visible .project-caption{opacity:1}
+  @media(hover:none){.project-caption{opacity:1}}
+  @media(max-width:768px){.projecten-grid{grid-template-columns:repeat(2,1fr);gap:10px}.project-caption{font-size:0.88rem;padding:20px 8px 8px}}
+  .projecten .voorna{margin:0 auto 72px}
   /* PROJECTEN — slideshow */
   .projecten{background:var(--lichtgrijs)}
   .slideshow{
@@ -1017,37 +1029,9 @@
 <!-- PROJECTEN -->
 <section class="projecten" id="projecten">
   <div class="section-inner">
-    <span class="section-tag fade-up">Ons werk</span>
-    <h2 class="section-title fade-up">Resultaten<span class="yellow">die spreken.</span></h2>
-    <p class="section-sub fade-up">Een greep uit onze uitgevoerde projecten.</p>
-    <div class="slideshow fade-up" id="projecten-slideshow" aria-roledescription="carousel" aria-label="Uitgevoerde projecten">
-      <div class="slideshow-track">
-        <div class="slide active"><img src="images/slide-aanbouw-hoekpui.jpg" alt="Aanbouw met houten lamellen en glazen hoekpui"><div class="slide-caption">Aanbouw met houten lamellen en glazen hoekpui</div></div>
-        <div class="slide"><img src="images/slide-badkamer-natuursteen.jpg" alt="Badkamer met vrijstaand bad en inloopdouche" loading="lazy"><div class="slide-caption">Badkamer met vrijstaand bad en inloopdouche</div></div>
-        <div class="slide"><img src="images/slide-badkamer-brons-na.jpg" alt="Badkamer met visgraattegels en koperen kranen" loading="lazy"><div class="slide-caption">Badkamer met visgraattegels en koperen kranen</div></div>
-        <div class="slide"><img src="images/slide-keuken-kookeiland-2.jpg" alt="Keukenrenovatie met kookeiland" loading="lazy"><div class="slide-caption">Keukenrenovatie met kookeiland</div></div>
-        <div class="slide"><img src="images/slide-badkamer-groen.jpg" alt="Badkamer met gebogen tegelwand" loading="lazy"><div class="slide-caption">Badkamer met gebogen tegelwand</div></div>
-        <div class="slide"><img src="images/slide-kozijnen-groen.jpg" alt="Nieuwe kunststof pui met openslaande deuren" loading="lazy"><div class="slide-caption">Nieuwe kunststof pui met openslaande deuren</div></div>
-        <div class="slide"><img src="images/slide-badkamer-beige.jpg" alt="Badkamer met ligbad en dubbele wastafel" loading="lazy"><div class="slide-caption">Badkamer met ligbad en dubbele wastafel</div></div>
-        <div class="slide"><img src="images/project-tuin-1.jpeg" alt="Tuinaanleg met sfeerverlichting" loading="lazy"><div class="slide-caption">Tuinaanleg met sfeerverlichting</div></div>
-        <div class="slide"><img src="images/project-badkamer-1.jpeg" alt="Badkamerrenovatie" loading="lazy"><div class="slide-caption">Badkamerrenovatie</div></div>
-        <div class="slide"><img src="images/project-kozijnen-2.jpeg" alt="Kozijnen vervangen" loading="lazy"><div class="slide-caption">Kozijnen vervangen</div></div>
-        <div class="slide"><img src="images/project-tuin-2.jpeg" alt="Strakke tuin met bestrating" loading="lazy"><div class="slide-caption">Strakke tuin met bestrating</div></div>
-        <div class="slide"><img src="images/project-renovatie-2.jpeg" alt="Complete renovatie" loading="lazy"><div class="slide-caption">Complete renovatie</div></div>
-        <div class="slide"><img src="images/project-badkamer-2.jpeg" alt="Moderne badkamer" loading="lazy"><div class="slide-caption">Moderne badkamer</div></div>
-        <div class="slide"><img src="images/project-vloer.jpeg" alt="Vloer leggen" loading="lazy"><div class="slide-caption">Vloer leggen</div></div>
-        <div class="slide"><img src="images/project-tuin-3.jpeg" alt="Tuinaanleg" loading="lazy"><div class="slide-caption">Tuinaanleg</div></div>
-        <div class="slide"><img src="images/project-badkamer-3.jpeg" alt="Badkamer met inloopdouche" loading="lazy"><div class="slide-caption">Badkamer met inloopdouche</div></div>
-        <div class="slide"><img src="images/project-tuin-4.jpeg" alt="Onderhoudsvriendelijke tuin" loading="lazy"><div class="slide-caption">Onderhoudsvriendelijke tuin</div></div>
-        <div class="slide"><img src="images/project-tuin-5.jpeg" alt="Tuin met terras" loading="lazy"><div class="slide-caption">Tuin met terras</div></div>
-      </div>
-      <button class="slideshow-arrow prev" type="button" aria-label="Vorige foto">&#8249;</button>
-      <button class="slideshow-arrow next" type="button" aria-label="Volgende foto">&#8250;</button>
-      <div class="slideshow-dots" role="tablist" aria-label="Kies een foto"></div>
-    </div>
     <div class="voorna fade-up">
       <h3 class="voorna-title">Voor &amp; na</h3>
-      <p class="voorna-sub">Sleep de schuif om het verschil te zien.</p>
+      <p class="voorna-sub">Sleep om het verschil te zien.</p>
       <div class="voorna-grid">
         <figure class="voorna-item">
           <div class="voorna-wrap">
@@ -1083,6 +1067,27 @@
           <figcaption>Woonkamer &amp; keuken</figcaption>
         </figure>
       </div>
+    </div>
+    <span class="section-tag fade-up">Ons werk</span>
+    <h2 class="section-title fade-up">Resultaten<span class="yellow">die spreken.</span></h2>
+    <p class="section-sub fade-up">Een greep uit onze uitgevoerde projecten.</p>
+    <div class="projecten-grid fade-up">
+      <button class="project-tegel" type="button"><img src="images/slide-aanbouw-hoekpui.jpg" alt="Aanbouw met houten lamellen en glazen hoekpui" loading="lazy"><span class="project-caption">Aanbouw met houten lamellen en glazen hoekpui</span></button>
+      <button class="project-tegel" type="button"><img src="images/slide-badkamer-natuursteen.jpg" alt="Badkamer met vrijstaand bad en inloopdouche" loading="lazy"><span class="project-caption">Badkamer met vrijstaand bad en inloopdouche</span></button>
+      <button class="project-tegel" type="button"><img src="images/slide-badkamer-brons-na.jpg" alt="Badkamer met visgraattegels en koperen kranen" loading="lazy"><span class="project-caption">Badkamer met visgraattegels en koperen kranen</span></button>
+      <button class="project-tegel" type="button"><img src="images/slide-keuken-kookeiland-2.jpg" alt="Keukenrenovatie met kookeiland" loading="lazy"><span class="project-caption">Keukenrenovatie met kookeiland</span></button>
+      <button class="project-tegel" type="button"><img src="images/slide-badkamer-groen.jpg" alt="Badkamer met gebogen tegelwand" loading="lazy"><span class="project-caption">Badkamer met gebogen tegelwand</span></button>
+      <button class="project-tegel" type="button"><img src="images/slide-kozijnen-groen.jpg" alt="Nieuwe kunststof pui met openslaande deuren" loading="lazy"><span class="project-caption">Nieuwe kunststof pui met openslaande deuren</span></button>
+      <button class="project-tegel" type="button"><img src="images/slide-badkamer-beige.jpg" alt="Badkamer met ligbad en dubbele wastafel" loading="lazy"><span class="project-caption">Badkamer met ligbad en dubbele wastafel</span></button>
+      <button class="project-tegel" type="button"><img src="images/project-tuin-1.jpeg" alt="Tuinaanleg met sfeerverlichting" loading="lazy"><span class="project-caption">Tuinaanleg met sfeerverlichting</span></button>
+      <button class="project-tegel" type="button"><img src="images/project-badkamer-1.jpeg" alt="Badkamerrenovatie" loading="lazy"><span class="project-caption">Badkamerrenovatie</span></button>
+      <button class="project-tegel" type="button"><img src="images/project-kozijnen-2.jpeg" alt="Kozijnen vervangen" loading="lazy"><span class="project-caption">Kozijnen vervangen</span></button>
+      <button class="project-tegel" type="button"><img src="images/project-tuin-2.jpeg" alt="Strakke tuin met bestrating" loading="lazy"><span class="project-caption">Strakke tuin met bestrating</span></button>
+      <button class="project-tegel" type="button"><img src="images/project-renovatie-2.jpeg" alt="Nieuwe kozijnen en voordeur" loading="lazy"><span class="project-caption">Nieuwe kozijnen en voordeur</span></button>
+      <button class="project-tegel" type="button"><img src="images/project-badkamer-2.jpeg" alt="Moderne badkamer" loading="lazy"><span class="project-caption">Moderne badkamer</span></button>
+      <button class="project-tegel" type="button"><img src="images/project-vloer.jpeg" alt="Vloer leggen" loading="lazy"><span class="project-caption">Vloer leggen</span></button>
+      <button class="project-tegel" type="button"><img src="images/project-badkamer-3.jpeg" alt="Badkamer met inloopdouche" loading="lazy"><span class="project-caption">Badkamer met inloopdouche</span></button>
+      <button class="project-tegel" type="button"><img src="images/project-tuin-5.jpeg" alt="Tuin met terras" loading="lazy"><span class="project-caption">Tuin met terras</span></button>
     </div>
   </div>
 </section>
@@ -1358,7 +1363,7 @@
   (function() {
     const galleries = {
       aanbouw: ['images/gino-aanbouw-lamellen.jpg', 'images/gino-aanbouw-hoekpui.jpg', 'images/gino-aanbouw-ruwbouw.jpg', 'images/gino-aanbouw-lichtstraat-1.jpg', 'images/gino-aanbouw-lichtstraat-2.jpg'],
-      renovatie: ['images/gino-keuken-kookeiland-2.jpg', 'images/gino-keuken-kookeiland-1.jpg', 'images/gino-woonkamer-greige.jpg', 'images/project-renovatie-2.jpeg'],
+      renovatie: ['images/gino-keuken-kookeiland-2.jpg', 'images/gino-keuken-kookeiland-1.jpg'],
       badkamer: ['images/gino-badkamer-natuursteen.jpg', 'images/gino-badkamer-brons-na.jpg', 'images/gino-badkamer-groen.jpg', 'images/gino-badkamer-dakkapel.jpg', 'images/gino-badkamer-beige.jpg', 'images/project-badkamer-1.jpeg', 'images/project-badkamer-2.jpeg', 'images/project-badkamer-3.jpeg'],
       toilet: ['images/gino-toilet-natuursteen.jpg', 'images/gino-toilet-brons.jpg'],
       vloeren: ['images/gino-vloer-pvc-visgraat.jpg', 'images/gino-vloer-tegels.jpg', 'images/project-vloer.jpeg'],
@@ -1368,10 +1373,10 @@
       zonnepanelen: ['images/gino-zonnepanelen-1.jpg'],
       laadpalen: ['images/gino-laadpaal-1.jpg'],
       dakkapellen: ['images/gino-dakkapel-1.jpg', 'images/gino-dakkapel-2.jpg'],
-      stucwerk: ['images/gino-aanbouw-lichtstraat-2.jpg', 'images/gino-aanbouw-lichtstraat-1.jpg'],
+      stucwerk: ['images/gino-aanbouw-lichtstraat-2.jpg', 'images/gino-aanbouw-lichtstraat-1.jpg', 'images/gino-woonkamer-greige.jpg'],
       schilderen: ['images/gino-woonkamer-greige.jpg', 'images/gino-keuken-kookeiland-1.jpg'],
       loodgieterswerk: ['images/gino-loodgieter-sifon.jpg', 'images/gino-loodgieter-buitenkraan.jpg', 'images/gino-badkamer-brons-leidingen.jpg', 'images/gino-badkamer-brons-voor.jpg', 'images/gino-badkamer-brons-tegelwerk.jpg'],
-      kozijnen: ['images/gino-kozijnen-groen.jpg', 'images/gino-kozijnen-antraciet.jpg', 'images/gino-kozijnen-gevel.jpg', 'images/project-kozijnen-2.jpeg'],
+      kozijnen: ['images/gino-kozijnen-groen.jpg', 'images/gino-kozijnen-antraciet.jpg', 'images/gino-kozijnen-gevel.jpg', 'images/project-kozijnen-2.jpeg', 'images/project-renovatie-2.jpeg'],
       tuinrenovatie: ['images/project-tuin-1.jpeg', 'images/project-tuin-2.jpeg', 'images/project-tuin-3.jpeg', 'images/project-tuin-4.jpeg', 'images/project-tuin-5.jpeg', 'images/project-tuin-panorama-1.jpeg', 'images/project-tuin-panorama-2.jpeg']
     };
     const lb = document.getElementById('lightbox');
@@ -1389,11 +1394,11 @@
       prevBtn.hidden = !multi;
       nextBtn.hidden = !multi;
     }
-    function open(key, name) {
-      set = galleries[key];
+    function open(key, name, start) {
+      set = Array.isArray(key) ? key : galleries[key];
       if (!set || !set.length) return;
       label = name || '';
-      idx = 0;
+      idx = start || 0;
       render();
       lb.classList.add('open');
       lb.setAttribute('aria-hidden', 'false');
@@ -1416,6 +1421,9 @@
         open(card.getAttribute('data-lightbox'), nameEl ? nameEl.textContent : '');
       });
     });
+    const tegels = Array.from(document.querySelectorAll('.project-tegel'));
+    const tegelSet = tegels.map(t => t.querySelector('img').getAttribute('src'));
+    tegels.forEach((t, i) => t.addEventListener('click', () => open(tegelSet, t.querySelector('.project-caption').textContent, i)));
     prevBtn.addEventListener('click', e => { e.stopPropagation(); go(-1); });
     nextBtn.addEventListener('click', e => { e.stopPropagation(); go(1); });
     closeBtn.addEventListener('click', close);
