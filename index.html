@@ -267,7 +267,7 @@
   /* DIENSTEN */
   .diensten{background:var(--lichtgrijs)}
   .diensten-grid{
-    display:grid;grid-template-columns:repeat(7,1fr);
+    display:grid;grid-template-columns:repeat(6,1fr);
     gap:14px;
   }
   .dienst-card{
@@ -285,7 +285,7 @@
 
   /* DIENSTKAARTEN MET FOTO (heel licht, duidelijker bij hover) */
   .dienst-card{position:relative;overflow:hidden}
-  .dienst-card.foto{display:flex;align-items:flex-end;justify-content:center;min-height:118px;padding:12px 10px}
+  .dienst-card.foto{display:flex;align-items:flex-end;justify-content:center;min-height:150px;padding:12px 10px}
   .dienst-card.foto::before{content:'';position:absolute;inset:0;background:var(--foto) center/cover no-repeat;opacity:0.6;transition:opacity 0.35s,transform 0.5s;}
   .dienst-card.foto:hover::before{opacity:0.9;transform:scale(1.06)}
   .dienst-card.foto > *{position:relative}
@@ -361,7 +361,7 @@
     background:var(--donker-card);
     border:2px solid var(--geel);
     padding:20px 16px;
-    grid-column:span 1;
+    grid-column:span 2;
     display:flex;flex-direction:column;justify-content:center;
   }
   .niks .niks-title{
@@ -669,6 +669,8 @@
       );
     }
     .diensten-grid{grid-template-columns:repeat(4,1fr)}
+    .niks{grid-column:1/-1}
+    .dienst-card.foto{min-height:130px}
     .steps{grid-template-columns:1fr 1fr;gap:24px 16px}
     .step-arrow{display:none !important}
     .trust-strip,.werkwijze-strip,.contact-trust{grid-template-columns:1fr 1fr;gap:20px}
@@ -679,6 +681,7 @@
   }
   @media(max-width:520px){
     .diensten-grid{grid-template-columns:1fr 1fr}
+    .dienst-card.foto{min-height:118px}
     .trust-strip,.werkwijze-strip,.contact-trust{grid-template-columns:1fr}
     section{padding:60px 5%}
 
@@ -855,6 +858,8 @@
       <div class="dienst-card foto" data-lightbox="stucwerk" style="--foto:url('images/kaart-stucwerk.jpg')"><div class="dienst-icon">🏠</div><div class="dienst-name">Stucwerk</div></div>
       <div class="dienst-card foto" data-lightbox="schilderen" style="--foto:url('images/kaart-schilderen.jpg')"><div class="dienst-icon">🎨</div><div class="dienst-name">Schilderen</div></div>
       <div class="dienst-card foto" data-lightbox="elektra" style="--foto:url('images/kaart-elektra.jpg')"><div class="dienst-icon">⚡</div><div class="dienst-name">Elektra</div></div>
+      <div class="dienst-card foto" data-lightbox="zonnepanelen" style="--foto:url('images/kaart-zonnepanelen.jpg')"><div class="dienst-icon">☀️</div><div class="dienst-name">Zonnepanelen</div></div>
+      <div class="dienst-card foto" data-lightbox="laadpalen" style="--foto:url('images/kaart-laadpalen.jpg')"><div class="dienst-icon">🔌</div><div class="dienst-name">Laadpalen</div></div>
       <div class="dienst-card foto" data-lightbox="loodgieterswerk" style="--foto:url('images/kaart-loodgieterswerk.jpg')"><div class="dienst-icon">🔧</div><div class="dienst-name">Loodgieterswerk</div></div>
       <div class="dienst-card foto" data-lightbox="kozijnen" style="--foto:url('images/kaart-kozijnen.jpg')"><div class="dienst-icon">🪟</div><div class="dienst-name">Kozijnen</div></div>
       <div class="dienst-card"><div class="dienst-icon">🏘️</div><div class="dienst-name">Dakkapellen</div></div>
@@ -1328,7 +1333,9 @@
       vloeren: ['images/gino-vloer-pvc-visgraat.jpg', 'images/gino-vloer-tegels.jpg', 'images/project-vloer.jpeg'],
       vloerverwarming: ['images/gino-vloerverwarming-1.jpg', 'images/gino-vloerverwarming-2.jpg'],
       airco: ['images/gino-airco-1.jpg', 'images/gino-airco-2.jpg'],
-      elektra: ['images/gino-elektra-1.jpg'],
+      elektra: ['images/gino-elektra-1.jpg', 'images/gino-elektra-2.jpg', 'images/gino-elektra-3.jpg'],
+      zonnepanelen: ['images/gino-zonnepanelen-1.jpg'],
+      laadpalen: ['images/gino-laadpaal-1.jpg'],
       stucwerk: ['images/gino-aanbouw-lichtstraat-2.jpg', 'images/gino-aanbouw-lichtstraat-1.jpg'],
       schilderen: ['images/gino-woonkamer-greige.jpg', 'images/gino-keuken-kookeiland-1.jpg'],
       loodgieterswerk: ['images/gino-badkamer-brons-leidingen.jpg', 'images/gino-badkamer-brons-voor.jpg', 'images/gino-badkamer-brons-tegelwerk.jpg'],
